@@ -1,0 +1,17 @@
+package rules
+
+import org.example.drools.model.FraudCheckResult
+
+rule "Fraud Detected"
+when
+    $f : FraudCheckResult(prediction == 1)
+then
+    System.out.println("Fraud Detected! Anomaly Score: " + $f.getAnomalyScore());
+end
+
+rule "No Fraud Detected"
+when
+    $f : FraudCheckResult(prediction == 0)
+then
+    System.out.println("Transaction Safe. Anomaly Score: " + $f.getAnomalyScore());
+end

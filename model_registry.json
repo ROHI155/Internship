@@ -1,0 +1,18 @@
+{
+    "credit_risk_v1": {
+        "decision_packet": {
+            "problem_type": "classification",
+            "target_column": "loan_status",
+            "best_model_name": "LogisticRegression"
+        },
+        "model_id": 46
+    },
+    "credit_risk__run_v1": {
+        "decision_packet": {
+            "problem_type": "classification",
+            "target_column": "loan_status",
+            "best_model_name": "LogisticRegression"
+        },
+        "model_id": 35
+    }
+}

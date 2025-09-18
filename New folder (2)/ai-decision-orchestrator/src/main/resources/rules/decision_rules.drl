@@ -1,0 +1,56 @@
+package resources.rules;
+import org.example.drools.model.DecisionPacket;
+
+// This file contains the core logic of the orchestrator.
+
+// Rule to identify a Credit Risk scenario
+rule "Identify Credit Risk"
+when
+    // IF the DecisionPacket fact meets these conditions:
+    $packet: DecisionPacket(
+        problem_type == "classification",
+        target_column matches "(?i).*risk.*" || target_column matches "(?i).*default.*" || target_column matches "(?i).*loan.*"
+    )
+then
+    // THEN, take this action:
+    System.out.println("Rule Fired: Identify Credit Risk. Routing to CreditRiskService.");
+    // Modify the fact to record the decision
+    $packet.setRecommendedService("CreditRiskService");
+end
+
+// Rule to identify a Transaction Fraud scenario
+rule "Identify Fraud Detection"
+when
+    $packet: DecisionPacket(
+        problem_type == "classification",
+        target_column matches "(?i).*fraud.*"
+    )
+then
+    System.out.println("Rule Fired: Identify Fraud Detection. Routing to FraudDetectionService.");
+    $packet.setRecommendedService("FraudDetectionService");
+end
+
+// Rule to identify a Customer Churn scenario
+rule "Identify Churn Prediction"
+when
+    $packet: DecisionPacket(
+        problem_type == "classification",
+        target_column matches "(?i).*churn.*" || target_column matches "(?i).*exited.*" || target_column matches "(?i).*attrition.*"
+    )
+then
+    System.out.println("Rule Fired: Identify Churn Prediction. Routing to ChurnPredictionService.");
+    $packet.setRecommendedService("ChurnPredictionService");
+end
+
+// Rule to handle any generic regression scenario
+rule "Identify Generic Regression"
+when
+    // IF the problem_type is "regression"
+    $packet: DecisionPacket(
+        problem_type == "regression"
+    )
+then
+    // THEN, route it to a generic RegressionService
+    System.out.println("Rule Fired: Identify Generic Regression. Routing to RegressionService.");
+    $packet.setRecommendedService("RegressionService");
+end

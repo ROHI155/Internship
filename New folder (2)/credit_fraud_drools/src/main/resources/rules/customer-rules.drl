@@ -1,0 +1,28 @@
+package rules
+
+import org.example.drools.model.Customer
+import org.example.drools.model.CreditScoreResult
+import org.example.drools.model.FraudCheckResult
+
+rule "High risk credit"
+when
+    $cust : Customer( creditScore < 650 )
+    $credit : CreditScoreResult( customerId == $cust.id )
+then
+    System.out.println("High risk customer detected: " + $cust.getName());
+end
+
+rule "Good customer"
+when
+    $cust : Customer( creditScore >= 650 )
+    $credit : CreditScoreResult( customerId == $cust.id, decision == "approve" )
+then
+    System.out.println("Customer " + $cust.getName() + " is approved for loan.");
+end
+
+rule "Fraudulent transaction"
+when
+    $fraud : FraudCheckResult(prediction == 1)
+then
+    System.out.println("Fraudulent transaction detected!");
+end

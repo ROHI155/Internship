@@ -1,0 +1,17 @@
+package rules
+
+import org.example.drools.model.CreditScoreResult
+
+rule "Credit Score Evaluation - Reject"
+when
+    $r : CreditScoreResult(decision == "reject")
+then
+    System.out.println("Credit Application Rejected. Score: " + $r.getProbabilityScore());
+end
+
+rule "Credit Score Evaluation - Approve"
+when
+    $r : CreditScoreResult(decision == "approve")
+then
+    System.out.println("Credit Application Approved. Score: " + $r.getProbabilityScore());
+end

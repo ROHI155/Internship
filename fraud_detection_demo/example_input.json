@@ -1,0 +1,7 @@
+{
+  "amount": 3500,
+  "transaction_time": 0,
+  "merchant_risk": 0.9,
+  "prev_txns": 1,
+  "avg_txn": 10
+}

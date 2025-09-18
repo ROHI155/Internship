@@ -1,0 +1,9 @@
+{
+  "age": 35,
+  "income": 45000,
+  "loan_amount": 12000,
+  "credit_score": 640,
+  "employment_years": 3,
+  "num_of_defaults": 0,
+  "debt_to_income": 0.26666666666666666
+}

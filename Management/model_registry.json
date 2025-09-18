@@ -1,0 +1,20 @@
+{
+    "credit_risk_v1": {
+        "decision_packet": {
+            "problem_type": "classification",
+            "target_column": "loan_status",
+            "best_model_name": "LogisticRegression"
+        },
+        "model_id": 6
+    },
+    "summa": {
+        "problem_type": "regression",
+        "target_column": "Age",
+        "best_model_name": "LinearRegression"
+    },
+    "credi_risk_v1": {
+        "problem_type": "classification",
+        "target_column": "Keyword",
+        "best_model_name": "LightGBMClassifier"
+    }
+}
